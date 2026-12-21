@@ -8,7 +8,7 @@ I settled on a threshold of 0.48. The sweep showed that the only values that mak
 
 ## Citations
 
-`validate_citations` flagged nothing: there is no fabricated marker in any answer in `mp3_answers.md` or `mp3_answers_k3.md`. The markers used were things like [1][5], [4][5], [5] and [4]. What mattered for citations was retrieval, not the model. q1 and q2 only got correct, cited answers once I went from 3 to 5 chunks, and the sections they cite ("The Identity of the Assistant" and "The Explanation") were ranked 4th and 5th.
+`validate_citations` flagged nothing: there is no fabricated marker in any answer in `mp3_answers.md` or `mp3_answers_k3.md`. The markers used were things like [1][5], [4][5], [5] and [4]. The check is covered by tests with a made-up [7], which it catches, but it never fired on a real answer: the model only used numbers that matched the excerpts it was given, and when the excerpts didn't contain the answer it refused instead of citing. What mattered for citations was retrieval, not the model. q1 and q2 only got correct, cited answers once I went from 3 to 5 chunks, and the sections they cite ("The Identity of the Assistant" and "The Explanation") were ranked 4th and 5th.
 
 The grounded metric only checks that an answer is cited, that the markers are valid and that the right story is cited. It doesn't check that each cited chunk supports each claim, or that the answer is complete. q2's answer describes the snake, the bell-rope and the ventilator, but it never names the swamp adder, and the table can't show that.
 
