@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mp3-grounded-qa"
+version = "0.1.0"
+description = "Grounded, cited Q&A with abstention and an evaluation harness over Sherlock Holmes story summaries (OpenAI + Qdrant, no frameworks)"
+requires-python = ">=3.10"
+dependencies = [
+    "openai>=1.40.0",
+    "qdrant-client>=1.10.0",
+    "pydantic-settings>=2.2.0",
+    "pytest>=8.0.0",
+]
+
+[project.optional-dependencies]
+# Only for the api/ and ui/ placeholder tiers of the standard project layout
+app = ["fastapi", "uvicorn", "streamlit"]
+
+[tool.setuptools.packages.find]
+include = ["config*", "src*", "api*", "ui*", "scripts*"]
+
+[tool.black]
+line-length = 88
+
+[tool.isort]
+profile = "black"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

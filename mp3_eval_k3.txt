@@ -1,0 +1,20 @@
+Threshold 0.3 · top-3 retrieval · text-embedding-3-small + gpt-4o-mini
+
+  id                              type     hit   abstained  grounded  ok
+  --------------------------------------------------------------------------
+  q1_red_headed_league_assistant  answer   ✓     ✓          ✗         ✗
+  q2_speckled_band_weapon         answer   ✓     ✓          ✗         ✗
+  q3_scandal_bohemia_adler        answer   ✓     ✗          ✓         ✓
+  q4_engineers_thumb_press        answer   ✓     ✗          ✓         ✓
+  abstain_moriarty                abstain  -     ✓          -         ✓
+  abstain_out_of_domain           abstain  -     ✓          -         ✓
+  q5_blue_carbuncle_thief         answer   ✓     ✓          ✗         ✗
+  q6_engineers_thumb_escape       answer   ✗     ✓          ✗         ✗
+  q7_abstain_mycroft              abstain  -     ✓          -         ✓
+  --------------------------------------------------------------------------
+
+  Retrieval hit rate    : 0.833   (6 answerable questions)
+  Grounded & cited rate : 0.333   (KPI: grounded response rate)
+  Abstention accuracy   : 1.0   (3 should-abstain questions)
+  Hallucination rate    : 0.0   (KPI: hallucination rate)
+

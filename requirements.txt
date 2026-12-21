@@ -1,0 +1,9 @@
+openai>=1.40.0
+qdrant-client>=1.10.0
+pydantic-settings>=2.2.0   # loads .env (via python-dotenv) into config/settings.py
+
+# Tests (offline: no API calls, no network)
+pytest>=8.0.0
+
+# MP3 adds no new dependencies beyond MP2: citations, abstention and the evaluation harness are
+# pure Python (re, json).
